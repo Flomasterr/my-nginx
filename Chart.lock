@@ -2,5 +2,5 @@ dependencies:
 - name: nginx
   repository: https://charts.bitnami.com/bitnami
   version: 25.2.14
-digest: sha256:951d3438765e8c0f41fca4c8c5db009ff19acd44208e50653f65f13e2396448e
-generated: "2026-11-24T10:49:18.440043439Z"
+digest: sha256:211fafc8579180e82c31fc3b8af85a7d03ba903d1a1cf1921c8c05855dd7290a
+generated: "2026-11-28T11:14:04.708660704Z"
