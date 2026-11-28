@@ -1,0 +1,13 @@
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: "1.29"
+
+service:
+  type: ClusterIP
+  port: 80
+
+nginx:
+  enabled: false
+  replicaCount: 3
