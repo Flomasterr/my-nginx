@@ -51,6 +51,9 @@ jobs:
         uses: azure/setup-helm@v4
         with:
           version: v4.3.0
+      
+      - name: Add Bitnami repository
+        run: helm repo add bitnami https://charts.bitnami.com/bitnami
 
       - name: Build dependencies
         run: helm dependency build .
