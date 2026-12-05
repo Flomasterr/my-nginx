@@ -8,6 +8,10 @@ on:
   pull_request:
     branches:
       - main
+      
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   validate:
@@ -33,3 +37,32 @@ jobs:
 
       - name: Render templates
         run: helm template test .
+  
+  publish:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v4.3.0
+
+      - name: Build dependencies
+        run: helm dependency build .
+
+      - name: Package Chart
+        run: helm package .
+
+      - name: Login to GHCR
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io \
+            -u "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Push Chart
+        run: helm push my-nginx-*.tgz oci://ghcr.io/flomasterr/charts
